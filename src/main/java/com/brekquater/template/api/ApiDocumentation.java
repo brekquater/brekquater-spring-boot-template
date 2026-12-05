@@ -18,7 +18,7 @@ class ApiDocumentation {
         return new OpenAPI()
                 .info(new Info()
                         .title("Notes API")
-                        .version("1.0")
+                        .version("1.0.0")
                         .description("Adds, finds and deletes short notes. A starting point for your own API.")
                         .contact(new Contact().name("Your team").email("team@example.com")));
     }

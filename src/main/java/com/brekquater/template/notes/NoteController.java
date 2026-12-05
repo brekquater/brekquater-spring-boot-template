@@ -4,9 +4,11 @@
 package com.brekquater.template.notes;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
@@ -27,12 +29,14 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * A small notes API that follows every rule the Brekquater API starter checks. Copy its shape for your own APIs.
+ * A small notes API that follows the rules of the Brekquater API starter, except that it limits no rates. Copy its shape
+ * for your own APIs.
  *
  * <p>The error responses are documented here, next to the operations they belong to; {@code ApiErrors} produces them.
  */
 @RestController
 @RequestMapping("/notes")
+@Tag(name = "Notes", description = "Adding, finding and deleting notes")
 @ApiResponse(responseCode = "400", description = "The request is not valid", content = @Content(
         mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE, schema = @Schema(implementation = ProblemDetail.class)))
 @ApiResponse(responseCode = "404", description = "The note does not exist", content = @Content(
@@ -42,6 +46,7 @@ class NoteController {
     private static final int MAXIMUM_PAGE_SIZE = 100;
     private static final int MAXIMUM_TITLE_LENGTH = 100;
     private static final int MAXIMUM_CONTENT_LENGTH = 2000;
+    private static final String ID_DESCRIPTION = "The note's number";
 
     private final NoteStore notes;
 
@@ -52,14 +57,16 @@ class NoteController {
     @Operation(summary = "List notes, one page at a time")
     @GetMapping
     List<Note> listNotes(
+            @Parameter(description = "The page to return, counted from 0")
             @RequestParam(defaultValue = "0") @Min(0) int page,
+            @Parameter(description = "Notes per page")
             @RequestParam(defaultValue = "20") @Min(1) @Max(MAXIMUM_PAGE_SIZE) int size) {
         return notes.page(page, size);
     }
 
     @Operation(summary = "Find one note by its number")
     @GetMapping("/{id}")
-    Note findNote(@PathVariable long id) {
+    Note findNote(@Parameter(description = ID_DESCRIPTION) @PathVariable long id) {
         return notes.get(id);
     }
 
@@ -73,7 +80,7 @@ class NoteController {
     @Operation(summary = "Delete a note")
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    void deleteNote(@PathVariable long id) {
+    void deleteNote(@Parameter(description = ID_DESCRIPTION) @PathVariable long id) {
         notes.remove(id);
     }
 
@@ -84,6 +91,6 @@ class NoteController {
      * @param content the text of the note
      */
     record NewNote(
-            @NotBlank @Size(max = MAXIMUM_TITLE_LENGTH) String title,
-            @NotBlank @Size(max = MAXIMUM_CONTENT_LENGTH) String content) {}
+            @Schema(example = "Groceries") @NotBlank @Size(max = MAXIMUM_TITLE_LENGTH) String title,
+            @Schema(example = "Milk and bread") @NotBlank @Size(max = MAXIMUM_CONTENT_LENGTH) String content) {}
 }
