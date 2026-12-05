@@ -49,7 +49,6 @@ Uncomment `brekquater.api.strict: true` in `src/main/resources/application.yml`.
 
 - The sample API has **no authentication**. `PublicOperations` marks every operation as public on purpose. When you add Spring Security, delete that class and declare a security scheme instead; see rule [BQ-SEC-001](https://starter.brekquater.com/api/rules/BQ-SEC-001).
 - The notes are kept in memory, so they vanish on restart. Replace `NoteStore` with a database.
-- `pom.xml` pins Jackson above the version Spring Boot 4.1.2 manages, because of CVE-2026-110879. Delete those two properties once your Spring Boot version manages Jackson 3.1.8 and 2.21.8 or newer.
 
 ## Licence
 
