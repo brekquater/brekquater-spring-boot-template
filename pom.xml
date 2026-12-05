@@ -23,7 +23,7 @@
 
   <properties>
     <java.version>17</java.version>
-    <brekquater-api-starter.version>0.1.0</brekquater-api-starter.version>
+    <brekquater-api-starter.version>0.2.0</brekquater-api-starter.version>
     <jacoco.version>0.8.16</jacoco.version>
     <!--
       Spring Boot 4.1.2 manages Jackson 3.1.7 and 2.21.7, which have CVE-2026-110879 (CVSS 9.8). These versions fix it.

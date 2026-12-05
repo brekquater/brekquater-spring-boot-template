@@ -3,6 +3,8 @@
 
 package com.brekquater.template.notes;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 /**
  * A note, as the API returns it.
  *
@@ -10,4 +12,7 @@ package com.brekquater.template.notes;
  * @param title a short heading
  * @param content the text of the note
  */
-public record Note(long id, String title, String content) {}
+public record Note(
+        @Schema(example = "1") long id,
+        @Schema(example = "Groceries") String title,
+        @Schema(example = "Milk and bread") String content) {}

@@ -9,6 +9,10 @@ spring:
     # and a deployed service (with no profile, or "prod") does not.
     default: dev
 
+springdoc:
+  # Documents responses as JSON instead of */*.
+  default-produces-media-type: application/json
+
 # Uncomment to make the build fail when the API breaks a blocker rule, for example an unprotected operation.
 # brekquater:
 #   api:
