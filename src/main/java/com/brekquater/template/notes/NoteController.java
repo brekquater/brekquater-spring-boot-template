@@ -6,7 +6,6 @@ package com.brekquater.template.notes;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.headers.Header;
-import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -18,8 +17,6 @@ import jakarta.validation.constraints.Size;
 import java.net.URI;
 import java.util.List;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
-import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -35,15 +32,14 @@ import org.springframework.web.bind.annotation.RestController;
  * A small notes API that follows the rules of the Brekquater API starter, except that it limits no rates. Copy its shape
  * for your own APIs.
  *
- * <p>The error responses are documented here, next to the operations they belong to; {@code ApiErrors} produces them.
+ * <p>The error responses are documented here, next to the operations they belong to; {@code ApiErrors} produces them
+ * and {@code ProblemResponses} documents their body.
  */
 @RestController
 @RequestMapping("/notes")
 @Tag(name = "Notes", description = "Adding, finding and deleting notes")
-@ApiResponse(responseCode = "400", description = "The request is not valid", content = @Content(
-        mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE, schema = @Schema(implementation = ProblemDetail.class)))
-@ApiResponse(responseCode = "404", description = "The note does not exist", content = @Content(
-        mediaType = MediaType.APPLICATION_PROBLEM_JSON_VALUE, schema = @Schema(implementation = ProblemDetail.class)))
+@ApiResponse(responseCode = "400", description = "The request is not valid")
+@ApiResponse(responseCode = "404", description = "The note does not exist")
 class NoteController {
 
     private static final int MAXIMUM_PAGE = 10_000;
